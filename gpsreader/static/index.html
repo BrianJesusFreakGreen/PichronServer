@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GPSReader</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <header class="app-header">
+                <div>
+                    <h1>GPSReader</h1>
+                    <span id="serviceStatus" class="status-pill">Starting</span>
+                </div>
+                <button id="refreshButton" class="secondary-button" title="Refresh">Refresh</button>
+            </header>
+
+            <section class="panel">
+                <div class="panel-title">
+                    <h2>Sessions</h2>
+                </div>
+                <div id="sessionList" class="session-list"></div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-title">
+                    <h2>Laps</h2>
+                </div>
+                <div id="lapList" class="lap-list"></div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-title">
+                    <h2>Tracks</h2>
+                </div>
+                <label class="field">
+                    <span>Track</span>
+                    <select id="trackSelect"></select>
+                </label>
+                <label class="field">
+                    <span>Name</span>
+                    <input id="trackNameInput" type="text" value="New Track" />
+                </label>
+                <div class="button-row">
+                    <button id="newTrackButton" class="primary-button">New Track</button>
+                    <button id="editLineButton" class="secondary-button">Move Line</button>
+                </div>
+                <div id="lineActionButtons" class="line-actions" hidden>
+                    <button id="saveLineOnlyButton" class="primary-button">Save Only</button>
+                    <button id="saveLineRecalcButton" class="secondary-button">Save + Recalc</button>
+                    <button id="cancelLineButton" class="secondary-button">Cancel</button>
+                </div>
+                <div id="lineToolStatus" class="tool-status">Ready</div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-title">
+                    <h2>Assignment</h2>
+                </div>
+                <label class="field">
+                    <span>Session</span>
+                    <select id="assignSessionSelect"></select>
+                </label>
+                <label class="field">
+                    <span>Track</span>
+                    <select id="assignTrackSelect"></select>
+                </label>
+                <button id="assignTrackButton" class="primary-button full-button">Assign</button>
+            </section>
+
+            <section class="panel">
+                <div class="panel-title">
+                    <h2>Ingest</h2>
+                </div>
+                <label class="field">
+                    <span>Log file</span>
+                    <input id="importPathInput" type="text" value="log.txt" />
+                </label>
+                <div class="button-row">
+                    <button id="importLogButton" class="primary-button">Import</button>
+                    <button id="seedImportButton" class="secondary-button">Seed + Import</button>
+                </div>
+                <label class="field">
+                    <span>Serial port</span>
+                    <input id="serialPortInput" type="text" value="/dev/ttyACM0" />
+                </label>
+                <div class="button-row">
+                    <button id="serialStartButton" class="primary-button">Start</button>
+                    <button id="serialStopButton" class="secondary-button">Stop</button>
+                </div>
+                <div id="serialStatus" class="tool-status">Idle</div>
+            </section>
+        </aside>
+
+        <main class="map-wrap">
+            <div id="map"></div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>

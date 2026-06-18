@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gpsreader"
+version = "0.1.0"
+description = "Local GPS lap session service with SQLite persistence and Leaflet maps."
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.30",
+    "pyserial>=3.5",
+]
+
+[project.scripts]
+gpsreader = "gpsreader.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["gpsreader*"]
+
+[tool.setuptools.package-data]
+gpsreader = ["static/*"]
